@@ -1,0 +1,196 @@
+/* Дополнения по ТЗ: соцсети, пароль, чекбокс, статусы, адаптив.
+   Вынесено отдельным файлом, чтобы не трогать исходный AuthDemo.css. */
+
+.demo-header {
+  display: flex;
+  justify-content: center;
+}
+
+.demo-socials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.demo-social:hover {
+  border-color: var(--blue);
+  transform: translateY(-1px);
+}
+
+.demo-social:active {
+  transform: translateY(0);
+}
+
+.demo-social:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.demo-social__badge {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0b57d0, #48c5ff);
+}
+
+.demo-social__badge--gos {
+  background: linear-gradient(135deg, #0f62fe, #0bd0a0);
+}
+
+.demo-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.demo-divider::before,
+.demo-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.demo-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.demo-check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.demo-check input {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.demo-check__box {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 1.5px solid #cbd4e6;
+  border-radius: 5px;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.demo-check input:checked + .demo-check__box {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.demo-check input:checked + .demo-check__box::after {
+  content: '';
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) translateY(-1px);
+}
+
+.demo-check input:focus-visible + .demo-check__box {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.demo-status {
+  min-height: 18px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.demo-footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.demo-input[aria-invalid='true'] {
+  border-color: var(--red);
+}
+
+/* Появление карточки — keyframe-анимация из ТЗ. */
+.demo-card {
+  animation: demo-appear 0.4s ease both;
+}
+
+@keyframes demo-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .demo-page {
+    padding: 20px 12px;
+  }
+
+  .demo-card {
+    padding: 20px;
+  }
+
+  .demo-socials {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-card {
+    animation: none;
+  }
+
+  .demo-social {
+    transition: none;
+  }
+}
